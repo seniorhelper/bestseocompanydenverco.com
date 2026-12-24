@@ -1,6 +1,6 @@
 # Denver SEO Buyer's Guide (bestseocompanydenverco.com)
 
-> A buyer's guide to vetting, comparing and hiring an SEO company in Denver, Colorado, in 2026. Published by Eye To Ad Media, a Denver SEO agency since 2012, with that relationship disclosed on every page. The guide names and ranks no agencies; it gives readers a 10-point, 0–50 scorecard they can apply to any firm, including the publisher.
+> A buyer's guide to vetting, comparing and hiring an SEO company in Denver, Colorado, in 2026. Published by Eye To Ad Media, a Denver SEO agency since 2012, with that relationship disclosed on every guide page. The guide ranks no agencies; it gives readers a 10-point, 0–50 scorecard they can apply to any firm, including the publisher.
 
 ## Core method
 
@@ -10,12 +10,15 @@ The scorecard rates an agency 0–5 on ten criteria: ownership of the work, repo
 
 - [Best SEO company in Denver: 2026 guide](https://bestseocompanydenverco.com/): the scorecard explained, red flags, what good looks like, a two-week hiring process, a printable checklist and FAQ.
 - [Interactive scorecard](https://bestseocompanydenverco.com/scorecard/): rate up to three agencies side by side in the browser; data stays in localStorage; export as text.
-- [Denver SEO pricing benchmarks 2026](https://bestseocompanydenverco.com/denver-seo-pricing-benchmarks/): observed ranges by model (hourly $125–$250; retainers $750–$15,000+ in four tiers; projects; performance deals) with what each should include and scope questions.
+- [Denver SEO pricing benchmarks 2026](https://bestseocompanydenverco.com/denver-seo-pricing-benchmarks/): the publisher's own market observations by model (hourly $125–$250; retainers $750–$15,000+ in four tiers; projects; performance deals), compared with a published poll of 439 providers, with what each should include and scope questions.
 - [25 questions to ask an SEO company](https://bestseocompanydenverco.com/questions-to-ask-an-seo-company/): grouped by stage with a good answer and a bad answer for each.
 - [SEO contract red flags](https://bestseocompanydenverco.com/seo-contract-red-flags/): terms to refuse (ownership, auto-renewal, rank guarantees, link schemes, scope, reporting, handover) with sample clause language.
 - [Five SEO provider types compared](https://bestseocompanydenverco.com/denver-seo-companies/): freelancer vs boutique vs full-service vs national franchise vs in-house, with a comparison matrix.
+- [SEO proposal decoder](https://bestseocompanydenverco.com/seo-proposal-decoder/): 32 common line items with a plain meaning, a question to ask and a flag; runs in the browser; printable.
+- [AI search claims to check](https://bestseocompanydenverco.com/ai-search-claims-to-check/): nine GEO and AEO sales claims tested against Google's guide, with what counts as evidence.
+- [Switching SEO companies](https://bestseocompanydenverco.com/switching-seo-companies/): ownership checklist, week-by-week handover, access-request email, 90-day checks.
 - [About and methodology](https://bestseocompanydenverco.com/about/): who publishes the guide, how the method was built, contact form.
-- [Privacy](https://bestseocompanydenverco.com/privacy/): no analytics, no third-party requests; scorecard data stays in the browser.
+- [Privacy](https://bestseocompanydenverco.com/privacy/): no analytics or cookies; scorecard data stays in the browser; first-visit source is sent only with a form.
 
 ## Publisher
 

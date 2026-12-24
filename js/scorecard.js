@@ -24,15 +24,38 @@
   function load() {
     try {
       var raw = localStorage.getItem(STORE);
-      if (raw) { var s = JSON.parse(raw); if (s && s.slots && s.slots.length === 3) return s; }
+      if (raw) { var s = JSON.parse(raw); if (s && Array.isArray(s.slots) && s.slots.length === 3) return clean(s); }
     } catch (e) { /* storage unavailable: run in memory */ }
     return { active: 0, slots: [blank(), blank(), blank()] };
+  }
+  /* stored data can be old or edited by hand: keep only what the page understands */
+  function clean(s) {
+    var a = parseInt(s.active, 10);
+    return { active: a >= 0 && a < 3 ? a : 0, slots: s.slots.map(function (x) {
+      var b = blank(); if (!x || typeof x !== 'object') return b;
+      b.name = String(x.name || ''); b.date = String(x.date || '');
+      KEYS.forEach(function (k) {
+        var v = x.scores ? x.scores[k] : undefined;
+        if (typeof v === 'number' && v >= 0 && v <= 5 && v % 1 === 0) b.scores[k] = v;
+        if (x.notes && x.notes[k]) b.notes[k] = String(x.notes[k]);
+      });
+      return b;
+    }) };
   }
   function blank() { return { name: '', date: '', scores: {}, notes: {} }; }
   function save() {
     state.active = slot;
-    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(STORE, JSON.stringify(state)); return true; } catch (e) { return false; }
   }
+
+  /* swap a button's label for a moment; safe if it is pressed again before it swaps back */
+  function flash(btn, text) {
+    if (btn._html === undefined) btn._html = btn.innerHTML;
+    clearTimeout(btn._t);
+    btn.textContent = text;
+    btn._t = setTimeout(function () { btn.innerHTML = btn._html; }, 1500);
+  }
+  function say(text) { var m = document.getElementById('sc-msg'); if (m) m.textContent = text; }
 
   function readForm() {
     var s = state.slots[slot];
@@ -92,6 +115,7 @@
       var n = scoredCount(s);
       tabs[i].textContent = label + (n ? ' (' + total(s) + ')' : '');
       tabs[i].setAttribute('aria-selected', i === slot ? 'true' : 'false');
+      tabs[i].tabIndex = i === slot ? 0 : -1;
     }
   }
 
@@ -108,50 +132,71 @@
       var vals = state.slots.map(function (s) { return s.scores[k]; });
       var defined = vals.filter(function (v) { return v !== undefined; });
       var max = defined.length > 1 ? Math.max.apply(null, defined) : null;
+      if (max !== null && Math.min.apply(null, defined) === max) max = null; /* all tied: nothing to mark */
       rows += '<tr><th scope="row">' + LABELS[k] + '</th>';
       vals.forEach(function (v) {
         var cls = (max !== null && v === max && defined.length > 1) ? ' class="best"' : '';
-        rows += '<td' + cls + '>' + (v === undefined ? '–' : v) + '</td>';
+        rows += '<td' + cls + '>' + (v === undefined ? '–' : v) + (cls ? '<span class="vh"> (best)</span>' : '') + '</td>';
       });
       rows += '</tr>';
     });
     var totals = state.slots.map(total);
     var scored = state.slots.map(scoredCount);
-    var anyScored = scored.filter(function (n) { return n > 0; }).length;
-    var tmax = anyScored > 1 ? Math.max.apply(null, totals.filter(function (t, i) { return scored[i] > 0; })) : null;
+    /* a total can only be "best" when it is complete and has no hard stop */
+    var full = totals.filter(function (x, i) { return scored[i] === 10 && !hardStops(state.slots[i]).length; });
+    var tmax = full.length > 1 ? Math.max.apply(null, full) : null;
     rows += '<tr><th scope="row">Total / 50</th>';
     totals.forEach(function (t, i) {
-      var cls = (tmax !== null && t === tmax && scored[i] > 0) ? ' class="best"' : '';
+      var cls = (tmax !== null && t === tmax && scored[i] === 10 && !hardStops(state.slots[i]).length) ? ' class="best"' : '';
       rows += '<td' + cls + '><strong>' + (scored[i] ? t : '–') + '</strong></td>';
     });
     rows += '</tr><tr><th scope="row">Verdict</th>';
     state.slots.forEach(function (s) {
       var n = scoredCount(s);
       var stops = hardStops(s);
-      rows += '<td>' + (n ? verdict(total(s), n) + (stops.length ? ' — hard stop' : '') : '–') + '</td>';
+      rows += '<td>' + (n ? verdict(total(s), n) + (stops.length ? '. Hard stop.' : '') : '–') + '</td>';
     });
     rows += '</tr>';
     tbody.innerHTML = rows;
   }
 
   function exportText() {
-    var lines = ['SEO agency scorecard — bestseocompanydenverco.com', 'Exported ' + new Date().toISOString().slice(0, 10), ''];
+    var lines = ['SEO agency scorecard: bestseocompanydenverco.com', 'Exported ' + new Date().toISOString().slice(0, 10), ''];
     state.slots.forEach(function (s, i) {
       if (!scoredCount(s) && !s.name) return;
       lines.push('== ' + (s.name || 'Agency ' + (i + 1)) + (s.date ? ' (' + s.date + ')' : '') + ' ==');
       KEYS.forEach(function (k) {
         var v = s.scores[k] === undefined ? '-' : s.scores[k];
-        lines.push('  ' + v + '/5  ' + LABELS[k] + (s.notes[k] ? ' — ' + s.notes[k] : ''));
+        lines.push('  ' + v + '/5  ' + LABELS[k] + (s.notes[k] ? ': ' + s.notes[k] : ''));
       });
       var stops = hardStops(s);
-      lines.push('  TOTAL ' + total(s) + '/50 — ' + verdict(total(s), scoredCount(s)) + (stops.length ? ' — HARD STOP: ' + stops.join(', ') : ''));
+      lines.push('  TOTAL ' + total(s) + '/50: ' + verdict(total(s), scoredCount(s)) + (stops.length ? '. HARD STOP: ' + stops.join(', ') : ''));
       lines.push('');
     });
     if (lines.length === 3) lines.push('(nothing scored yet)');
     return lines.join('\n');
   }
 
-  function renderAll() { renderTotal(); renderTabs(); renderCompare(); }
+  /* printed version: the comparison table, then the evidence for each agency that was scored */
+  function renderPrint() {
+    var box = document.getElementById('sc-print');
+    if (!box) return;
+    box.textContent = '';
+    function add(tag, text, to) { var e = document.createElement(tag); if (text) e.textContent = text; (to || box).appendChild(e); return e; }
+    add('h2', 'SEO agency comparison');
+    add('p', 'Printed from bestseocompanydenverco.com/scorecard/. That guide is published by Eye To Ad Media, an SEO agency.');
+    var tbl = document.getElementById('sc-compare');
+    if (tbl) { var c = tbl.cloneNode(true); c.removeAttribute('id'); box.appendChild(c); }
+    state.slots.forEach(function (s, i) {
+      var notes = KEYS.filter(function (k) { return s.notes[k]; });
+      if (!notes.length) return;
+      add('h3', 'Evidence: ' + (s.name || 'Agency ' + (i + 1)) + (s.date ? ' (' + s.date + ')' : ''));
+      var ul = add('ul');
+      notes.forEach(function (k) { add('li', LABELS[k] + ' (' + (s.scores[k] === undefined ? 'not scored' : s.scores[k] + '/5') + '): ' + s.notes[k], ul); });
+    });
+  }
+
+  function renderAll() { renderTotal(); renderTabs(); renderCompare(); renderPrint(); }
 
   // Events
   form.addEventListener('input', function () { readForm(); save(); renderAll(); });
@@ -165,12 +210,18 @@
       slot = parseInt(e.currentTarget.getAttribute('data-slot'), 10);
       writeForm(); save(); renderAll();
     });
+    tabs[i].addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var next = tabs[(parseInt(e.currentTarget.getAttribute('data-slot'), 10) + d) % 3];
+      next.click(); next.focus();
+    });
   }
   document.getElementById('sc-save').addEventListener('click', function () {
-    readForm(); save(); renderAll();
-    var btn = document.getElementById('sc-save');
-    var orig = btn.innerHTML; btn.textContent = 'Saved';
-    setTimeout(function () { btn.innerHTML = orig; }, 1200);
+    readForm(); var kept = save(); renderAll();
+    flash(document.getElementById('sc-save'), kept ? 'Saved' : 'Not saved');
+    say(kept ? '' : 'This browser is blocking storage, so scores will be lost when you leave. Export or print them first.');
   });
   document.getElementById('sc-clear').addEventListener('click', function () {
     if (!confirm('Clear scores and notes for this agency slot?')) return;
@@ -189,8 +240,7 @@
     out.focus(); out.select();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(out.value).then(function () {
-        var b = document.getElementById('sc-export'); var o = b.innerHTML; b.textContent = 'Copied to clipboard';
-        setTimeout(function () { b.innerHTML = o; }, 1500);
+        flash(document.getElementById('sc-export'), 'Copied to clipboard');
       }, function () { /* selection is enough */ });
     }
   });
