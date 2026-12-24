@@ -1,5 +1,5 @@
 /* bestseocompanydenverco.com: email assembled at runtime (keeps it away from scrapers)
-   and the About-page contact form sent through FormSubmit AJAX with honeypot + timing check. */
+   and the About-page contact form sent through our lead server with honeypot + timing check. */
 (function () {
   'use strict';
   var AT = String.fromCharCode(64);
@@ -42,7 +42,7 @@
     say('Sending...');
 
     var to = 'info' + AT + 'eyetoad' + '.com';
-    fetch('https://formsubmit.co/ajax/' + to, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
+    fetch('https://clients.eyetoad.com/lead/send.php', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j || {} }; });
       })

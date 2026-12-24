@@ -124,6 +124,10 @@
 }</script>
 <style id="bbbx-css">.bbbx-f{margin:18px 0 6px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}.bbbx-f a{display:inline-block;line-height:0;border:0;padding:0;background:none}.bbbx-f img{width:200px;max-width:100%;height:auto;display:block;margin:0}.bbbx-f span{font-size:13px;line-height:1.35;opacity:.85}.bbbx-form{grid-column:1/-1;flex:1 0 100%;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding:0;font-size:13px;line-height:1.35;text-align:left}.bbbx-form a{display:inline-block;line-height:0;border:0;padding:0;background:none;box-shadow:none}.bbbx-form img{width:150px;height:auto;max-width:100%;display:block;margin:0}.bbbx-form span{opacity:.85;max-width:240px;text-align:center}.bbbx-strip{background:var(--bx-bg,#fff);color:var(--bx-fg,#1f2937);border-bottom:1px solid var(--bx-line,rgba(0,0,0,.08));font-size:13px;line-height:1.3;box-sizing:border-box}.bbbx-strip .bbbx-in{max-width:1240px;margin:0 auto;padding:5px 16px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;min-height:46px;box-sizing:border-box}.bbbx-strip{height:47px;overflow:hidden}.bbbx-strip a{display:inline-block;line-height:0;flex:none}.bbbx-strip img{width:118px;height:auto;display:block}.bbbx-strip b{font-weight:600}@media(max-width:520px){.bbbx-strip .bbbx-in{gap:10px;padding:4px 12px}.bbbx-strip .bbbx-x{display:none}.bbbx-strip img{width:108px}}:root{--bx-bg:#efe9df;--bx-fg:#2b2620;--bx-line:#e2dacb;--bv-bg:#f5f1ea;--bv-card:#fffdf9;--bv-line:#e2dacb;--bv-acc:#0f5c55}</style>
 <style id="eta-cband-css">.eta-cband{position:absolute;left:0;right:0;bottom:0;height:6px;display:flex;pointer-events:none;z-index:1}.eta-cband span{flex:1}header.hdr{position:relative}</style>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<script src="/install.js" defer></script>
+<script src="/lead-send.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -170,9 +174,9 @@
 
 <h2 id="form">The contact form</h2>
 
-<p>The form on the <a href="/about/">About page</a> is processed by formsubmit.co, a third-party service that forwards submissions by email. When you submit the form, the fields you filled in (name, email address, topic and message) are transmitted to that service and delivered to <span class="eml-t" data-u="info" data-d="eyetoad.com">info (at) eyetoad.com</span>. The service's own privacy policy governs its handling of the submission in transit. We do not store form submissions on this site.</p>
+<p>The form on the <a href="/about/">About page</a> sends your message to our own lead server, not to a third-party form service. When you submit the form, the fields you filled in (name, email address, topic and message) are saved there and delivered to <span class="eml-t" data-u="info" data-d="eyetoad.com">info (at) eyetoad.com</span>. The service's own privacy policy governs its handling of the submission in transit. We do not store form submissions on this site.</p>
 
-<p>We use what you send to reply to you. If you asked about hiring Eye To Ad Media, we will treat the message as a sales enquiry and may follow up by email or phone; you can tell us to stop at any time. We do not add contact form senders to marketing lists, and we do not sell or rent contact information to anyone.</p>
+<p>We use what you send to reply to you. If you asked about hiring Eye To Ad Media, we will treat the message as a sales inquiry and may follow up by email or phone; you can tell us to stop at any time. We do not add contact form senders to marketing lists, and we do not sell or rent contact information to anyone.</p>
 
 <p>The form includes a hidden field designed to catch automated submissions. A human filling in the visible fields will never see or trigger it.</p>
 
@@ -239,6 +243,7 @@
 </div>
 <p class="legal">&copy; 2026 Eye To Ad Media. Published from Denver, Colorado. Nothing here is legal advice; have a Colorado attorney review any contract before you sign it.</p>
 </div>
+<div class="site-util" style="padding:14px 16px;text-align:center;font-size:14px;line-height:1.6"><a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/accessibility/">Accessibility</a></div>
 </footer>
 <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');(function(){var b=document.querySelector('.nav-toggle'),u=document.querySelector('.nav ul');if(b&&u){b.addEventListener('click',function(){var o=u.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}document.querySelectorAll('[data-print]').forEach(function(el){el.addEventListener('click',function(){document.documentElement.setAttribute('data-print',el.getAttribute('data-print'));window.print();});});window.addEventListener('afterprint',function(){document.documentElement.removeAttribute('data-print');});})();</script>
 
