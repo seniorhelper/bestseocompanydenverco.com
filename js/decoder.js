@@ -130,5 +130,14 @@
     $('dc-msg').textContent = 'Added to the form. Nothing is sent until you press the button there.';
     a.focus();
   });
+  /* Marks carried over from the X-ray on the home page: /seo-proposal-decoder/#has=guarantee,term */
+  var h = /^#has=([a-z,-]{1,80})$/.exec(location.hash);
+  if (h) {
+    var ids = h[1].split(','), n = 0;
+    items.concat(basics).forEach(function (i) { if (ids.indexOf(i.getAttribute('data-id')) > -1) { box(i).checked = true; n++; } });
+    var price = ids.indexOf('price') > -1;
+    $('dc-note').textContent = (n ? 'Ticked ' + n + (n === 1 ? ' item' : ' items') + ' from the X-ray. ' : '') + (price ? 'Add the monthly fee below and we will show what to ask about the price. ' : '') + 'Now paste the scope or tick anything else you see.';
+    var tools = $('dc-tools'); if (tools) requestAnimationFrame(function () { tools.scrollIntoView(); });
+  }
   update();
 })();

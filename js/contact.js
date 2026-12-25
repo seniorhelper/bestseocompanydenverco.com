@@ -1,5 +1,5 @@
 /* bestseocompanydenverco.com: email assembled at runtime (keeps it away from scrapers)
-   and every form marked data-lead sent through our lead server with honeypot + timing check. */
+   and every form marked data-lead sent through our lead server with a honeypot. */
 (function () {
   'use strict';
   var AT = String.fromCharCode(64);
@@ -38,10 +38,7 @@
   function wire(form) {
     var status = form.querySelector('.form-status');
     var btn = form.querySelector('[type="submit"]');
-    var t0 = Date.now(), touched = false, busy = false;
-    ['pointerdown', 'keydown', 'touchstart', 'focusin'].forEach(function (ev) {
-      form.addEventListener(ev, function () { touched = true; }, { passive: true });
-    });
+    var busy = false;
     function say(t, kind) {
       if (!status) return;
       status.hidden = false; status.textContent = t;
@@ -53,7 +50,6 @@
       if (busy) return;
       var hp = form.querySelector('[name="_honey"]');
       if (hp && hp.value) { form.reset(); say('Thanks, your message was sent.', 'ok'); return; }
-      if (!touched || Date.now() - t0 < 3500) { say('One moment, then press the button again.'); return; }
       if (!form.checkValidity()) { form.reportValidity(); return; }
 
       var fd = new FormData(form);
@@ -77,7 +73,7 @@
         .then(function (x) {
           if (x.ok && (String(x.j.success) === 'true' || x.j.ok === true)) {
             form.reset();
-            say('Thanks, your message was sent. Eye To Ad Media will reply by email.', 'ok');
+            say('Thanks, your message was sent. Eye To Ad Media will reply by email, typically within 24 to 48 hours.', 'ok');
           } else {
             say('We could not confirm that went through. Your text is still here. Try again or call 1-800-481-8638.', 'bad');
           }
